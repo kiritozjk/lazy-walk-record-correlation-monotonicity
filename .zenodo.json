@@ -1,0 +1,23 @@
+{
+  "title": "Strict monotonicity of record correlations in lazy random walks",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We give a positive moment representation of the known survival generating function and prove the finite-time covariance inequality discussed by Majumdar, Mounaix and Schehr (2021), with strict monotonicity at all positive times for arbitrary staying probabilities. The relative association and normalized joint probabilities for any fixed sequence of record times also decrease strictly. Time zero is a necessary exception to the original strict inequality; lattice and mixed jump examples delimit the theorem. No global priority or empirical claim.</p><p>Astra supplied the proof lead; ChatGPT independently reviewed, verified and drafted the research note. AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0, original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "record statistics",
+    "probability",
+    "rainfall",
+    "random walks",
+    "renewal theory"
+  ]
+}
