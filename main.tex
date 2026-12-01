@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Strict monotonicity of record correlations in lazy random walks}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Majumdar, Mounaix and Schehr (2021) derived universal two-time record covariances for symmetric walks with a staying probability and explicitly discussed the difficulty of proving their finite-time sign inequality. We prove a stronger monotonicity result via a positive moment representation of their survival generating function. Relative associations and normalized joint probabilities of multiple records decrease strictly as well. We distinguish the deterministic initial record and show why atomless nonzero jumps matter.
+\end{abstract}
+\section{Statement}
+Let independent steps be zero with probability $s\in[0,1]$ and otherwise drawn from a fixed symmetric atomless distribution. Let $I_j$ indicate a strict upper record at time $j$, including $I_0=1$. Write $q_j(s)=\E I_j$. Majumdar, Mounaix and Schehr \cite{mms}, Eqs.~(24), (27), (33), give
+\[
+ q_0(s)=1,\quad
+ \sum_{j\ge0}q_j(s)z^j=\sqrt{\frac{1-sz}{1-z}},\quad
+ C_s(m,n)=q_m(s)(q_{n-m}(s)-q_n(s))
+\]
+for $0\le m\le n$. Their Eq.~(35) discusses the sign of $C_s-C_0$ and the difficulty of a rigorous finite-time proof.
+\begin{theorem}
+For $1\le m<n$ and $0\le s<t\le1$, $C_s(m,n)>C_t(m,n)\ge0$, with $C_t(m,n)>0$ if $t<1$. For $m=n\ge1$ the variance also strictly decreases. At time zero the covariance is identically zero.
+\end{theorem}
+\begin{proof}
+Define $w_s(x)=\pi^{-1}\sqrt{(x-s)/(1-x)}$ for $s<x<1$ and zero otherwise, with $w_1=0$. Then
+\begin{equation}
+ q_j(s)=\int_0^1 x^{j-1} w_s(x)\,dx,\qquad j\ge1.
+ \label{mom}
+\end{equation}
+To verify this for $s<1$, multiply by $z^j$ and sum for $0<z<1$. The generating function of the proposed coefficients (including $q_0=1$) is
+\[
+ 1+\frac z\pi\int_s^1\frac{\sqrt{(x-s)/(1-x)}}{1-zx}\,dx
+ =\sqrt{\frac{1-sz}{1-z}}.
+\]
+The equality follows by $x=s+(1-s)\sin^2\theta$, using
+$\int_0^{\pi/2}(A-B\sin^2\theta)^{-1}\,d\theta
+=\pi/(2\sqrt{A(A-B)})$ for $A>B\ge0$.
+Thus the coefficients agree. At $s=1$ both sides of \eqref{mom} vanish. Setting $d=n-m$ gives
+\[
+ C_s(m,n)=
+ \left(\int_0^1x^{m-1}w_s(x)\,dx\right)
+ \left(\int_0^1x^{d-1}(1-x^m)w_s(x)\,dx\right).
+\]
+Each integrand has a positive multiplier on $(0,1)$. As $s$ increases, the support shrinks and the weight strictly decreases pointwise on the remaining support. Both positive factors strictly decrease for $s<t<1$, and vanish at $t=1$. For the diagonal, $q_m(s)\le q_1(s)=(1-s)/2\le1/2$, so $q_m(s)(1-q_m(s))$ strictly decreases. Since $I_0$ is deterministic, the claimed strict inequality in Eq.~(35) needs the exception for time zero.
+\end{proof}
+The result concerns suppression of positive covariances, not a change to negative covariances. In particular the variance of $\sum_{j=0}^N I_j$ strictly decreases for every $N\ge1$ by summing diagonal and off-diagonal terms. No claim about monotonicity of the Fano factor follows from that variance comparison alone.
+\section{Relative association and multiple records}
+The normalized association of \cite{mms}, Eq.~(42), is
+\[
+ g_s(m,n)=\frac{\Prob(I_n=1\mid I_m=1)}{\Prob(I_n=1)}-1
+ =\frac{q_d(s)}{q_{d+m}(s)}-1,\quad s<1.
+\]
+Normalize $x^{d-1}w_s(x)$ to a probability law. Its mean of $x^m$ is $q_{d+m}(s)/q_d(s)$. When replacing $s$ by $t>s$, $t<1$, the new law is obtained by multiplying the old density by a weight proportional to zero on $(s,t]$ and $\sqrt{(x-t)/(x-s)}$ on $(t,1)$. This is nondecreasing and strictly increasing on $(t,1)$. For independent copies $X,X'$ of the original law, the covariance of increasing functions $u,v$ equals $\tfrac12\E[(u(X)-u(X'))(v(X)-v(X'))]$. With $u(x)=x^m$ and the weight as $v$, this is strictly positive because the interval $(t,1)$ has positive mass. Reweighting strictly increases the expectation of $x^m$, and therefore strictly decreases $g_s$. Since $x^m<1$ almost surely, $g_s>0$; since the support shrinks to 1 as $s\uparrow1$, $g_s\to0$. At $s=1$ the conditional-probability ratio is undefined.
+
+For fixed $0=t_0<t_1<\cdots<t_k$, $k\ge2$, put $d_j=t_j-t_{j-1}$. The event of records at all the specified times is equivalent to each segment ending in a strict record relative to its own segment start. Independence of disjoint increments gives joint probability $\prod_j q_{d_j}(s)$. Dividing by the product of marginal probabilities yields
+\[
+ L_k(s)=\prod_{j=2}^k\frac{q_{d_j}(s)}{q_{t_j}(s)}.
+\]
+Every factor exceeds one and strictly decreases to one; hence so does $L_k(s)$. This normalized joint probability is not a higher-order connected cumulant.
+\section{Boundary of universality: lattice jumps}
+For moves restricted to $\pm1$, equally likely, let $s$ again denote the staying probability. Direct enumeration of strict positive paths gives $q_1=(1-s)/2$, $q_2=(1-s)(1+s)/4$, $q_3=(1-s)(1+s^2)/4$. The joint-record product identity is distribution-independent. Therefore
+\[
+ C_s(1,3)=\frac{s(1-s)^3}{8},
+\]
+which rises from zero to $27/2048$ at $s=1/4$, then decreases.
+
+More generally suppose a moving step is $\pm1$ with total probability $b$, and otherwise is symmetric atomless. Before additional stays, let $a_j$ be strict survival for $j$ steps. The return probabilities at times one, two and three are respectively $0,b^2/2,0$ (any term with an atomless jump has no atom; an odd number of $\pm1$ steps cannot sum to zero). By the generalized Sparre Andersen generating function, $a_1=1/2$, $a_2=(3-b^2)/8$, $a_3=(5-b^2)/16$. With stays, the first step must move and subsequent stays can be deleted, giving $q_j=(1-s)\E a_{1+\operatorname{Bin}(j-1,1-s)}$. Substitution yields
+\[
+ C_s(1,3)=\frac{(1-s)^3}{32}[(1-b^2)+(1+3b^2)s].
+\]
+Its derivative has the sign of $(3b^2-1)-2(1+3b^2)s$ for $s<1$. Thus it decreases strictly for $b\le1/\sqrt3$; otherwise the maximum occurs at $s=(3b^2-1)/(2(1+3b^2))$. This is a statement only for this pair of times and the specified mixture.
+\section{Checks, prior work and scope}
+The verifier checks 153 exact coefficient identities (including 144 positive-time moment comparisons), 960 strict covariance comparisons, 840 relative comparisons and 81 rational mixed-lattice substitutions. The analytic proof covers all times and rates. Equations (27), (33), (35), (42) in \cite{mms} were visually verified; the generating function and covariance formula are the original authors' results. A targeted search did not locate the finite-time monotonicity proof; the full 2024 book chapter on records by original authors has not been inspected. Lattice record statistics have been studied in \cite{lattice}. We make no priority claim for the moment transform as a mathematical technique. The model describes independent symmetric increments; real rainfall has different dependence and support.
+
+\paragraph{Attribution and scope.} Jingkun Zhang is the accountable human author. Astra supplied the proof lead and handoff; ChatGPT independently reviewed the derivation, checked the literature and reproduced the calculations, and prepared the manuscript. AI collaborators are not scholarly authors. Original text is CC BY 4.0 and original code MIT, to the extent of rights held. This is an internally checked research note, not externally peer reviewed; worldwide priority is not certified.
+\begin{thebibliography}{9}
+\bibitem{mms} S. N. Majumdar, P. Mounaix and G. Schehr (2021), Universal record statistics for random walks and L\'evy flights with a nonzero staying probability, J. Phys. A 54, 315002. \href{https://doi.org/10.1088/1751-8121/ac0a2f}{doi:10.1088/1751-8121/ac0a2f}, \href{https://arxiv.org/abs/2103.14062}{arXiv:2103.14062v2}.
+\bibitem{lattice} P. Mounaix, S. N. Majumdar and G. Schehr (2020), Statistics of the number of records for random walks and Levy flights on a 1D lattice, J. Phys. A 53, 415003. \href{https://doi.org/10.1088/1751-8121/abac97}{doi:10.1088/1751-8121/abac97}, \href{https://arxiv.org/abs/2005.02293}{arXiv:2005.02293}.
+\end{thebibliography}
+\end{document}

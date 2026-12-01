@@ -1,0 +1,1 @@
+Astra 11: 153 generating function/moment checks; covariance 960 ; relative 840 ; 81 mixed-lattice formula checks PASS
